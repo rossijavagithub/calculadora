@@ -1,0 +1,200 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fondo oscuro para proteger tus ojos */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  background: #0a0a0f;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* ===================== CALCULADORA MÁS PEQUEÑA Y PROPORCIONADA ===================== */
+.calculator-container {
+  width: 100%;
+  max-width: 270px;               /* Más pequeña */
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px);
+  border-radius: 34px;
+  padding: 14px 12px 18px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Display compacto */
+.display {
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 24px;
+  padding: 16px 16px 10px;
+  margin-bottom: 18px;
+  min-height: 95px;
+}
+
+.current {
+  font-size: 2.45rem;
+  font-weight: 500;
+  text-align: right;
+  color: white;
+  line-height: 1;
+}
+
+.previous {
+  font-size: 0.95rem;
+  text-align: right;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 4px;
+}
+
+/* Grid de botones */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-button {
+  height: 52px;
+  border-radius: 9999px;
+  border: none;
+  font-size: 1.32rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3),
+              inset 0 2px 3px rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calc-button:active {
+  transform: scale(0.92);
+}
+
+/* Estilos de colores femeninos */
+.calc-button:not(.operator):not(.equal):not(.top-btn):not(.delete-btn) {
+  background: linear-gradient(145deg, #f8e0e8, #e8b8d0);
+  color: #4a1d3d;
+}
+
+.top-btn {
+  background: linear-gradient(145deg, #f5c4ff, #d8a8ff);
+  color: #3d1b5e;
+  font-size: 1.15rem;        /* Reducido para que "AC" quepa bien */
+  font-weight: 600;
+  padding: 0 4px;            /* Evita que se salga */
+}
+
+.top-btn:first-child {
+  font-size: 1.05rem;        /* "AC" más pequeño */
+  font-weight: 700;
+}
+
+.operator {
+  background: linear-gradient(145deg, #ff8ac4, #ff5e9f);
+  color: white;
+}
+
+.equal {
+  background: linear-gradient(145deg, #c4a8ff, #9b7dff);
+  color: white;
+  grid-row: span 2;
+  min-height: 110px;
+  font-size: 1.85rem;
+}
+
+.zero {
+  grid-column: span 2;
+  padding-left: 22px;
+  justify-content: flex-start;
+}
+
+.delete-btn {
+  background: linear-gradient(145deg, #ff9a9a, #ff6b6b);
+}
+
+.calc-button:hover {
+  filter: brightness(1.15);
+}
+
+/* Historial */
+.history-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(20px);
+  border-radius: 32px 32px 0 0;
+  transition: height 0.4s ease;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.history-panel.open {
+  height: 58vh;
+}
+
+/* Ajuste para el botón de historial (🕘) */
+.history-btn {
+  font-size: 1.4rem;
+}
+
+/* Ajuste final según altura de pantalla */
+@media (max-height: 900px) {
+  .calculator-container {
+    max-width: 265px;
+    padding: 12px 10px 16px;
+  }
+  .calc-button {
+    height: 50px;
+  }
+  .equal {
+    min-height: 106px;
+  }
+}
+
+/* ===================== MODO OSCURO DE LA CALCULADORA ===================== */
+.calculator-container.dark {
+  background: rgba(30, 30, 40, 0.95);
+  border-color: rgba(180, 140, 255, 0.4);
+}
+
+.calculator-container.dark .display {
+  background: rgba(15, 15, 25, 0.95);
+}
+
+.calculator-container.dark .current,
+.calculator-container.dark .previous {
+  color: #e0d4ff;
+}
+
+.calculator-container.dark .calc-button {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5),
+              inset 0 2px 3px rgba(255,255,255,0.2);
+}
+
+/* Botones en modo dark */
+.calculator-container.dark .top-btn {
+  background: linear-gradient(145deg, #6b4e9e, #8b6ed9);
+  color: white;
+}
+
+.calculator-container.dark .operator {
+  background: linear-gradient(145deg, #ff6b9d, #ff477e);
+}
+
+.calculator-container.dark .equal {
+  background: linear-gradient(145deg, #9b7dff, #7b5eff);
+}
+
